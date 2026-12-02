@@ -214,15 +214,15 @@ async function setup() {
   createCanvas(850, 700);
 
   if (!hour() == 0) {
-    sky = await loadImage("/assets/amazingbackgrundfortripplagame1.png");
+    sky = await loadImage("assets/amazingbackgrundfortripplagame1.png");
   }
   else {
-    sky = sky = await loadImage("/assets/amazingbackgrundfortripplagame2.png");
+    sky = sky = await loadImage("assets/amazingbackgrundfortripplagame2.png");
   }
 
 
-  evilguy = await loadImage("/assets/tortoise.png");
-  flagz = await loadImage("/assets/Flag.png");
+  evilguy = await loadImage("assets/tortoise.png");
+  flagz = await loadImage("assets/Flag.png");
   bush = await loadImage("assets/bush.png")
 
   p = new player(-50, -20, 20, 20, 1);
