@@ -102,7 +102,8 @@ class collider {
     else if (this.type == "lava") {
       push();
       fill(0);
-      text("this is  lava it kills you", this.x + 60, this.y)
+      textSize(10);
+      text("this is lava it kills you", this.x + 98, this.y - 5)
       fill(255, 179, 41);
       rect(this.x, this.y, this.w, this.h, 5);
 
