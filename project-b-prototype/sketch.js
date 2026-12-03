@@ -17,7 +17,7 @@ class player {
     this.JumpCounter = 0;
     this.LoseCounter = 0;
     this.youLose = false;
-    this.firstLaunch = false;
+    this.firstLaunch = true;
     this.loseType = "You can't win";
   }
 
@@ -28,18 +28,18 @@ class player {
 
     if (!this.colliding) {
       this.vel.add(this.yAcl);
-      if (keyIsDown("a")) {
+      if (keyIsDown("a") || keyIsDown("A")) {
         this.vel.sub(this.xAcl);
       }
-      if (keyIsDown("d")) {
+      if (keyIsDown("d") || keyIsDown("D")) {
         this.vel.add(this.xAcl);
       }
-      if (keyIsDown("w")) {
-        this.vel.sub(this.yAcl);
-      }
-      if (keyIsDown("s")) {
-        this.vel.add(this.yAcl);
-      }
+      // if (keyIsDown("w")) {
+      //   this.vel.sub(this.yAcl);
+      // }
+      // if (keyIsDown("s")) {
+      //   this.vel.add(this.yAcl);
+      // }
     } else this.vel.set(0);
     if (keyIsDown(" ") && this.JumpCounter <= 5) {
       this.vel.y -= 5;
