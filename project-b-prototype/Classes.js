@@ -1,5 +1,3 @@
-
-
 class turtle {
   constructor(x, y, w, h, other) {
     this.x = x;
@@ -20,15 +18,16 @@ class turtle {
     pop();
     if (!isSleeping) {
       this.x += 0.1;
+
+      if (this.x >= flag.x && !other.youLose) {
+        other.loseType = "I can't believe you lost to a turtle";
+        other.LoseCounter++;
+        other.youLose = true;
+      }
+
       if (dist(other.pos.x, other.pos.y, flag.x, flag.y) <= 150) {
         this.x = lerp(this.x, flag.x + 200, 0.1);
         this.x += 0.1;
-
-        if (this.x >= flag.x && !other.youLose) {
-          other.loseType = "I can't believe you lost to a turtle";
-          other.LoseCounter++;
-          other.youLose = true;
-        }
       }
     }
     if (other.pos.x >= flag.x && !other.youLose) {
